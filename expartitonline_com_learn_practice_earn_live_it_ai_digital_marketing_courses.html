@@ -204,7 +204,7 @@
         <a href="#hero" class="flex items-center gap-1.5 sm:gap-2 group shrink-0 min-w-0">
           <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-white font-extrabold shadow-lg shadow-cyan-500/25 shrink-0">E</div>
           <div class="leading-tight min-w-0">
-            <div class="font-inter font-extrabold text-xs sm:text-lg tracking-tight bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent truncate max-w-[115px] sm:max-w-none">expartitonline.com</div>
+            <div class="font-inter font-extrabold text-xs sm:text-lg tracking-tight bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent truncate max-w-[95px] sm:max-w-none">expartitonline.com</div>
             <div class="text-[10px] tracking-wider uppercase opacity-70 hidden sm:block">Learn • Practice • Earn</div>
           </div>
         </a>
@@ -807,7 +807,7 @@
         <div class="mt-3 pt-3 border-t border-cyan-500/15">
           <button type="button" onclick="signInWithGoogle()" class="w-full py-2.5 rounded-xl glass-card hover:border-cyan-400/60 font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
             <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.11-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.23 1.18-3.25 0-6.01-2.19-7-5.14H1.04v3.14C3.05 21.14 7.21 24 12 24Z"/><path fill="#FBBC05" d="M5 14.03c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.17H1.04C.38 7.49 0 8.99 0 10.67s.38 3.18 1.04 4.5L5 14.03Z"/><path fill="#EA4335" d="M12 4.75c1.79 0 3.4.62 4.67 1.83l3.5-3.5C18.08 1.19 15.3 0 12 0 7.21 0 3.05 2.86 1.04 7.01l3.96 3.02c.99-2.95 3.75-5.28 7-5.28Z"/></svg>
-            <span>Google দিয়ে লগইন করুন</span>
+            <span data-i18n="btnGoogleSignIn">Google দিয়ে লগইন করুন</span>
           </button>
         </div>
       </div>
@@ -1871,29 +1871,37 @@
         state.verif.leadPhoneCode = String(Math.floor(1000 + Math.random() * 9000));
         $('lead-phone-otp-box').classList.remove('hidden');
         $('lead-phone-otp-hint').textContent = `OTP: ${state.verif.leadPhoneCode}`;
+        showToast(`আপনার নাম্বারে ভেরিফিকেশন কোড পাঠানো হয়েছে (Demo OTP: ${state.verif.leadPhoneCode})`, 'info');
       });
       $('lead-verify-phone-btn').addEventListener('click', () => {
-        if ($('lead-phone-otp-in').value.trim() === state.verif.leadPhoneCode) {
+        const entered = $('lead-phone-otp-in').value.trim();
+        if (state.verif.leadPhoneCode && entered === state.verif.leadPhoneCode) {
           state.verif.leadPhoneOk = true;
           $('lead-phone-otp-box').classList.add('hidden');
+          $('lead-send-phone-otp').classList.add('hidden');
           $('lead-phone-status').textContent = '✓ মোবাইল নাম্বার ভেরিফায়েড';
           $('lead-phone-status').className = 'text-xs mt-1 text-emerald-400 font-bold';
-        } else showToast('ভুল ফোন OTP!', 'error');
+          showToast('মোবাইল নাম্বার ভেরিফাই সফল হয়েছে!', 'success');
+        } else showToast('ভুল বা ফেইক ফোন OTP! সঠিক কোড দিন।', 'error');
       });
       $('lead-send-email-otp').addEventListener('click', () => {
         const mail = $('lead-email').value.trim();
-        if (!mail.includes('@')) return showToast('সঠিক ইমেইল দিন।', 'error');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return showToast('সঠিক ইমেইল দিন।', 'error');
         state.verif.leadEmailCode = String(Math.floor(1000 + Math.random() * 9000));
         $('lead-email-otp-box').classList.remove('hidden');
         $('lead-email-otp-hint').textContent = `Code: ${state.verif.leadEmailCode}`;
+        showToast(`আপনার ইমেইলে ভেরিফিকেশন কোড পাঠানো হয়েছে (Demo Code: ${state.verif.leadEmailCode})`, 'info');
       });
       $('lead-verify-email-btn').addEventListener('click', () => {
-        if ($('lead-email-otp-in').value.trim() === state.verif.leadEmailCode) {
+        const entered = $('lead-email-otp-in').value.trim();
+        if (state.verif.leadEmailCode && entered === state.verif.leadEmailCode) {
           state.verif.leadEmailOk = true;
           $('lead-email-otp-box').classList.add('hidden');
+          $('lead-send-email-otp').classList.add('hidden');
           $('lead-email-status').textContent = '✓ ইমেইল ভেরিফায়েড';
           $('lead-email-status').className = 'text-xs mt-1 text-emerald-400 font-bold';
-        } else showToast('ভুল ইমেইল কোড!', 'error');
+          showToast('ইমেইল ভেরিফাই সফল হয়েছে!', 'success');
+        } else showToast('ভুল বা ফেইক ইমেইল কোড! সঠিক কোড দিন।', 'error');
       });
 
       $('lead-form').addEventListener('submit', (e) => {
