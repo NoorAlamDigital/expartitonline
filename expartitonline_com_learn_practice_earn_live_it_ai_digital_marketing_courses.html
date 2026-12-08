@@ -54,6 +54,10 @@
   </script>
   <style>
     * { box-sizing: border-box; }
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
@@ -200,7 +204,7 @@
         <a href="#hero" class="flex items-center gap-1.5 sm:gap-2 group shrink-0 min-w-0">
           <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-white font-extrabold shadow-lg shadow-cyan-500/25 shrink-0">E</div>
           <div class="leading-tight min-w-0">
-            <div class="font-inter font-extrabold text-xs sm:text-lg tracking-tight bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent truncate">expartitonline.com</div>
+            <div class="font-inter font-extrabold text-xs sm:text-lg tracking-tight bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent truncate max-w-[115px] sm:max-w-none">expartitonline.com</div>
             <div class="text-[10px] tracking-wider uppercase opacity-70 hidden sm:block">Learn • Practice • Earn</div>
           </div>
         </a>
@@ -1542,6 +1546,7 @@
     }
 
     function attachTilt() {
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       document.querySelectorAll('[data-tilt]').forEach(card => {
         if (card.dataset.tiltBound) return;
         card.dataset.tiltBound = '1';
