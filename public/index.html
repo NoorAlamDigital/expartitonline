@@ -499,7 +499,7 @@
               <label class="block text-xs font-semibold mb-1" data-i18n="lblPhone">মোবাইল নাম্বার (১১ ডিজিট BD নাম্বার)</label>
               <div class="flex gap-2">
                 <input id="lead-phone" type="tel" required placeholder="017XXXXXXXX" maxlength="11" class="glass-input num-clear flex-1 px-3.5 py-2.5 rounded-xl" />
-                <button id="lead-send-phone-otp" type="button" class="px-3.5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs shrink-0 transition cursor-pointer" data-i18n="btnSendOtp">কোড পাঠান</button>
+                <button id="lead-send-phone-otp" type="button" class="hidden px-3.5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs shrink-0 transition cursor-pointer" data-i18n="btnGetCode">Get Code</button>
               </div>
               <div id="lead-phone-otp-box" class="hidden mt-2 p-3 rounded-xl glass-card border border-cyan-400/35 flex flex-wrap items-center gap-2">
                 <span id="lead-phone-otp-hint" class="num-clear text-xs text-amber-400 font-bold"></span>
@@ -514,7 +514,7 @@
               <label class="block text-xs font-semibold mb-1" data-i18n="lblEmail">ইমেইল (Email)</label>
               <div class="flex gap-2">
                 <input id="lead-email" type="email" required placeholder="name@example.com" class="glass-input flex-1 px-3.5 py-2.5 rounded-xl" />
-                <button id="lead-send-email-otp" type="button" class="px-3.5 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white font-bold text-xs shrink-0 transition cursor-pointer" data-i18n="btnSendMailCode">ইমেইল কোড</button>
+                <button id="lead-send-email-otp" type="button" class="hidden px-3.5 py-2.5 rounded-xl bg-blue-500 hover:bg-blue-400 text-white font-bold text-xs shrink-0 transition cursor-pointer" data-i18n="btnGetCode">Get Code</button>
               </div>
               <div id="lead-email-otp-box" class="hidden mt-2 p-3 rounded-xl glass-card border border-blue-400/35 flex flex-wrap items-center gap-2">
                 <span id="lead-email-otp-hint" class="num-clear text-xs text-amber-400 font-bold"></span>
@@ -764,7 +764,7 @@
             <label class="block text-xs font-semibold mb-1" data-i18n="lblPhone">মোবাইল নাম্বার (Phone)</label>
             <div class="flex gap-2">
               <input id="auth-phone" type="tel" required placeholder="017XXXXXXXX" maxlength="11" class="glass-input num-clear flex-1 px-3 py-2 rounded-xl text-xs" />
-              <button id="auth-send-phone-otp" type="button" class="px-3 py-2 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs cursor-pointer">OTP</button>
+              <button id="auth-send-phone-otp" type="button" class="hidden px-3 py-2 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs cursor-pointer shrink-0" data-i18n="btnGetCode">Get Code</button>
             </div>
             <div id="auth-phone-otp-box" class="hidden mt-1.5 flex items-center gap-2">
               <span id="auth-phone-otp-hint" class="num-clear text-[11px] text-amber-400 font-bold"></span>
@@ -776,7 +776,7 @@
             <label class="block text-xs font-semibold mb-1" data-i18n="lblEmail">ইমেইল (Email)</label>
             <div class="flex gap-2">
               <input id="auth-email" type="email" required placeholder="name@example.com" class="glass-input flex-1 px-3 py-2 rounded-xl text-xs" />
-              <button id="auth-send-email-otp" type="button" class="px-3 py-2 rounded-xl bg-blue-500 text-white font-bold text-xs cursor-pointer">Code</button>
+              <button id="auth-send-email-otp" type="button" class="hidden px-3 py-2 rounded-xl bg-blue-500 text-white font-bold text-xs cursor-pointer shrink-0" data-i18n="btnGetCode">Get Code</button>
             </div>
             <div id="auth-email-otp-box" class="hidden mt-1.5 flex items-center gap-2">
               <span id="auth-email-otp-hint" class="num-clear text-[11px] text-amber-400 font-bold"></span>
@@ -1033,7 +1033,7 @@
         appBadge: 'মোবাইল অ্যাপ আসছে শীঘ্রই', appDesc: 'ওয়েবসাইটের পর খুব শীঘ্রই আসছে আমাদের ডেডিকেটেড মোবাইল অ্যাপ—যাতে এক ক্লিকেই লাইভ ক্লাস, রেকর্ডিং ও নোটস অ্যাক্সেস করতে পারবেন।', appBtn: 'অ্যাপ রিলিজ অ্যালার্ট নিন',
         leadTag: 'ফ্রি সেমিনার ও ক্লাস রেজিস্ট্রেশন', leadSub: 'ফ্রি সেমিনার, ফ্রি ক্লাস বা রিসোর্স পেতে আপনার ফোন ও ইমেইল ভেরিফাই করে রেজিস্ট্রেশন সম্পন্ন করুন।',
         lblFullName: 'পূর্ণ নাম (Full Name)', lblInterest: 'ফ্রি অফার / টপিক', lblPhone: 'মোবাইল নাম্বার (১১ ডিজিট BD নাম্বার)', lblEmail: 'ইমেইল (Email)', lblPass: 'পাসওয়ার্ড (Password)',
-        btnSendOtp: 'কোড পাঠান', btnSendMailCode: 'ইমেইল কোড', btnVerify: 'ভেরিফাই', lblCaptcha: 'Human Verification:', btnLeadSubmit: 'ফ্রি সিট / রিসোর্স কনফার্ম করুন',
+        btnGetCode: 'কোড পান', btnSendOtp: 'কোড পাঠান', btnSendMailCode: 'ইমেইল কোড', btnVerify: 'ভেরিফাই', lblCaptcha: 'Human Verification:', btnLeadSubmit: 'ফ্রি সিট / রিসোর্স কনফার্ম করুন',
         newsTag: 'নিউজলেটার', newsTitle: 'AI, Digital Marketing টিপস ও ট্রিকস', newsDesc: 'প্রতি সপ্তাহে নতুন AI টুলস, অটোমেশন প্রম্পট, Ads ট্রিকস এবং Analytics আপডেট সরাসরি আপনার ইমেইলে পেতে সাবস্ক্রাইব করুন।', newsBtn: 'নিউজলেটার সাবস্ক্রাইব করুন',
         footerTagline: 'বাংলাদেশের আধুনিক লাইভ স্কিল ডেভেলপমেন্ট প্ল্যাটফর্ম — Learn • Practice • Earn।', footerLinksTitle: 'দ্রুত লিংক', footerSupTitle: 'সাপোর্ট ও সময়', footerSocialTitle: 'সোশ্যাল কমিউনিটি',
         tabJoining: 'ক্লাস জয়েনিং', tabCourses: 'আমার কোর্স', tabRecordings: 'রেকর্ডিং', tabResources: 'রিসোর্স', tabBack: 'ওয়েবসাইটে ফিরুন',
@@ -1074,7 +1074,7 @@
         appBadge: 'Mobile App Coming Soon', appDesc: 'Our dedicated Android & iOS mobile app is coming soon for one-tap access to live classes, recordings, and notes.', appBtn: 'Get App Launch Alert',
         leadTag: 'Free Seminar & Class Registration', leadSub: 'Verify both your phone and email to confirm your seat for our free seminar, class, or resource.',
         lblFullName: 'Full Name', lblInterest: 'Free Offer / Topic', lblPhone: 'Mobile Number (11-digit BD)', lblEmail: 'Email Address', lblPass: 'Password',
-        btnSendOtp: 'Send Code', btnSendMailCode: 'Email Code', btnVerify: 'Verify', lblCaptcha: 'Human Verification:', btnLeadSubmit: 'Confirm Free Seat / Resource',
+        btnGetCode: 'Get Code', btnSendOtp: 'Send Code', btnSendMailCode: 'Email Code', btnVerify: 'Verify', lblCaptcha: 'Human Verification:', btnLeadSubmit: 'Confirm Free Seat / Resource',
         newsTag: 'Newsletter', newsTitle: 'AI & Digital Marketing Tips & Tricks', newsDesc: 'Subscribe to get weekly AI tools, automation prompts, Ads strategies, and Analytics updates.', newsBtn: 'Subscribe to Newsletter',
         footerTagline: 'Bangladesh’s modern live skill development platform — Learn • Practice • Earn.', footerLinksTitle: 'Quick Links', footerSupTitle: 'Support & Hours', footerSocialTitle: 'Social Community',
         tabJoining: 'Class Joining', tabCourses: 'My Courses', tabRecordings: 'Recordings', tabResources: 'Resources', tabBack: 'Back to Website',
@@ -1633,33 +1633,64 @@
         });
       });
 
+      // Dynamic Phone & Email OTP Visibility + Strict Verification
+      const isValidBdPhone = (v) => /^01[3-9]\d{8}$/.test(v.trim());
+      const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());
+
+      function bindDynamicOtpInput(inputId, btnId, boxId, statusId, validator, codeKey, okKey) {
+        const inp = $(inputId);
+        const btn = $(btnId);
+        if (!inp || !btn) return;
+        inp.addEventListener('input', () => {
+          state.verif[okKey] = false;
+          state.verif[codeKey] = '';
+          if (statusId && $(statusId)) $(statusId).textContent = '';
+          if (boxId && $(boxId)) $(boxId).classList.add('hidden');
+          if (validator(inp.value)) {
+            btn.classList.remove('hidden');
+          } else {
+            btn.classList.add('hidden');
+          }
+        });
+      }
+      bindDynamicOtpInput('lead-phone', 'lead-send-phone-otp', 'lead-phone-otp-box', 'lead-phone-status', isValidBdPhone, 'leadPhoneCode', 'leadPhoneOk');
+      bindDynamicOtpInput('lead-email', 'lead-send-email-otp', 'lead-email-otp-box', 'lead-email-status', isValidEmail, 'leadEmailCode', 'leadEmailOk');
+      bindDynamicOtpInput('auth-phone', 'auth-send-phone-otp', 'auth-phone-otp-box', null, isValidBdPhone, 'authPhoneCode', 'authPhoneOk');
+      bindDynamicOtpInput('auth-email', 'auth-send-email-otp', 'auth-email-otp-box', null, isValidEmail, 'authEmailCode', 'authEmailOk');
+
       // Auth Modal Phone + Email OTP + Captcha
       $('auth-open-btn').addEventListener('click', () => { refreshCaptcha('auth'); openModal('auth-modal'); });
       $('auth-send-phone-otp').addEventListener('click', () => {
-        if (!/^01[3-9]\d{8}$/.test($('auth-phone').value.trim())) return showToast('সঠিক ১১ ডিজিটের BD নাম্বার দিন।', 'error');
+        if (!isValidBdPhone($('auth-phone').value)) return showToast('সঠিক ১১ ডিজিটের BD নাম্বার দিন।', 'error');
         state.verif.authPhoneCode = String(Math.floor(1000 + Math.random() * 9000));
         $('auth-phone-otp-box').classList.remove('hidden');
         $('auth-phone-otp-hint').textContent = `OTP: ${state.verif.authPhoneCode}`;
+        showToast(`আপনার নাম্বারে ভেরিফিকেশন কোড পাঠানো হয়েছে (Demo OTP: ${state.verif.authPhoneCode})`, 'info');
       });
       $('auth-verify-phone-btn').addEventListener('click', () => {
-        if ($('auth-phone-otp-in').value.trim() === state.verif.authPhoneCode) {
+        const entered = $('auth-phone-otp-in').value.trim();
+        if (state.verif.authPhoneCode && entered === state.verif.authPhoneCode) {
           state.verif.authPhoneOk = true;
           $('auth-phone-otp-box').classList.add('hidden');
-          showToast('ফোন ভেরিফাই হয়েছে!', 'success');
-        } else showToast('ভুল ফোন OTP!', 'error');
+          $('auth-send-phone-otp').classList.add('hidden');
+          showToast('ফোন নাম্বার ভেরিফাই সফল হয়েছে!', 'success');
+        } else showToast('ভুল বা ফেইক ফোন OTP! সঠিক কোড দিন।', 'error');
       });
       $('auth-send-email-otp').addEventListener('click', () => {
-        if (!$('auth-email').value.includes('@')) return showToast('সঠিক ইমেইল দিন।', 'error');
+        if (!isValidEmail($('auth-email').value)) return showToast('সঠিক ইমেইল দিন।', 'error');
         state.verif.authEmailCode = String(Math.floor(1000 + Math.random() * 9000));
         $('auth-email-otp-box').classList.remove('hidden');
         $('auth-email-otp-hint').textContent = `Code: ${state.verif.authEmailCode}`;
+        showToast(`আপনার ইমেইলে ভেরিফিকেশন কোড পাঠানো হয়েছে (Demo Code: ${state.verif.authEmailCode})`, 'info');
       });
       $('auth-verify-email-btn').addEventListener('click', () => {
-        if ($('auth-email-otp-in').value.trim() === state.verif.authEmailCode) {
+        const entered = $('auth-email-otp-in').value.trim();
+        if (state.verif.authEmailCode && entered === state.verif.authEmailCode) {
           state.verif.authEmailOk = true;
           $('auth-email-otp-box').classList.add('hidden');
-          showToast('ইমেইল ভেরিফাই হয়েছে!', 'success');
-        } else showToast('ভুল ইমেইল কোড!', 'error');
+          $('auth-send-email-otp').classList.add('hidden');
+          showToast('ইমেইল ভেরিফাই সফল হয়েছে!', 'success');
+        } else showToast('ভুল বা ফেইক ইমেইল কোড! সঠিক কোড দিন।', 'error');
       });
 
       // ================= SECURITY & UPDATED CAPTCHA (TURNSTILE) =================
