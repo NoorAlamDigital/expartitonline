@@ -1816,8 +1816,11 @@
       async function signInWithGoogle() {
         if (!firebaseAuth) return showToast('Firebase Auth কনফিগার করা নেই।', 'error');
         try {
+          if (firebaseAuth.currentUser) {
+            await firebaseAuth.signOut();
+          }
           const provider = new firebase.auth.GoogleAuthProvider();
-          provider.setCustomParameters({ prompt: 'select_account' });
+          provider.setCustomParameters({ prompt: 'consent select_account' });
           const result = await firebaseAuth.signInWithPopup(provider);
           const u = result.user;
           if (!u || !u.email) {
