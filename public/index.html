@@ -1817,9 +1817,13 @@
         if (!firebaseAuth) return showToast('Firebase Auth কনফিগার করা নেই।', 'error');
         try {
           const provider = new firebase.auth.GoogleAuthProvider();
+          provider.setCustomParameters({ prompt: 'select_account' });
           const result = await firebaseAuth.signInWithPopup(provider);
           const u = result.user;
-          state.user = { uid: u.uid, name: u.displayName || u.email.split('@')[0], phone: u.phoneNumber || '', email: u.email || '' };
+          if (!u || !u.email) {
+            return showToast('Google অ্যাকাউন্ট ইমেইল পাওয়া যায়নি। আবার চেষ্টা করুন।', 'error');
+          }
+          state.user = { uid: u.uid, name: u.displayName || u.email.split('@')[0], phone: u.phoneNumber || '', email: u.email };
           await saveToFirestore('users', state.user, u.uid);
           saveUserAndEnrollments();
           updateAuthUI();
