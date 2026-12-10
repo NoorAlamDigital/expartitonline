@@ -1301,15 +1301,9 @@
         return `
           <div class="glass-card rounded-3xl p-5 flex flex-col justify-between tilt-3d w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]" data-tilt>
             <div>
-              <div class="relative rounded-2xl bg-gradient-to-br ${tm.grad} p-4 mb-4 overflow-hidden border border-white/15 shadow-inner">
-                <div class="flex items-center justify-between gap-2 mb-2">
-                  <span class="text-[10px] font-extrabold tracking-wider uppercase px-2 py-0.5 rounded-full bg-black/35 text-white">${tm.tag}</span>
-                  <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${isFree ? 'bg-emerald-400 text-slate-950' : 'bg-amber-400 text-slate-950'}">${isFree ? 'FREE' : '50% OFF'}</span>
-                </div>
-                <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-xl bg-white/15 backdrop-blur flex items-center justify-center text-white shrink-0"><i data-lucide="${tm.icon}" class="w-6 h-6"></i></div>
-                  <div class="text-white font-extrabold text-sm leading-snug line-clamp-2">${c.title}</div>
-                </div>
+              <div class="relative rounded-2xl mb-4 overflow-hidden border border-white/15 shadow-lg bg-slate-950">
+                <img src="images/courses/${c.id}.jpg" alt="${c.title}" class="w-full h-56 object-cover object-top hover:scale-105 transition duration-300" loading="lazy" />
+                <span class="absolute top-2.5 right-2.5 text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow ${isFree ? 'bg-emerald-400 text-slate-950' : 'bg-amber-400 text-slate-950'}">${isFree ? 'FREE' : '50% OFF'}</span>
               </div>
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="num-clear px-2.5 py-1 rounded-full text-[11px] font-bold ${isFree ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-400/25' : 'bg-cyan-500/15 text-cyan-400 border border-cyan-400/25'}">${badge}</span>
